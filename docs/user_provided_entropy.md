@@ -1,6 +1,7 @@
+
 # User-Provided Entropy
 
-libbitcoinpqc does not generate its own randomness. Instead, the caller is
+libsolanapqc does not generate its own randomness. Instead, the caller is
 responsible for supplying entropy to key generation functions. This document
 explains why, what the library does with the entropy you provide, and how to
 choose a suitable source.
@@ -11,7 +12,7 @@ Cryptographic key generation requires high-quality random data. Different
 deployment environments have different trust models for where that randomness
 should come from:
 
-- A Bitcoin node may already maintain its own CSPRNG seeded from multiple
+- A Solana validator may already maintain its own CSPRNG seeded from multiple
   hardware and OS sources.
 - A regulated environment may require randomness from a FIPS 140-2/3 certified
   HSM.
@@ -56,7 +57,7 @@ handful of bytes that might be poorly generated. secp256k1 key generation has
 a separate 32-byte minimum because the input is used directly as its secret
 scalar.
 
-### Key generation determinism
+### Key Generation Determinism
 
 Providing identical entropy produces identical keys. This is by design:
 
@@ -64,7 +65,7 @@ Providing identical entropy produces identical keys. This is by design:
 - The security of your keys depends entirely on the quality and secrecy of
   the entropy you provide.
 
-### Signing determinism
+### Signing Determinism
 
 Signing does **not** accept caller-provided entropy. Both algorithms use
 explicit deterministic inputs:
@@ -76,7 +77,7 @@ hedged-signing policy without a `randombytes()` hook.
 
 **SLH-DSA-SHA2-128s** uses domain-separated SHA-256:
 
-```
+```text
 seed[0..31]  = SHA-256(sk ‖ m ‖ 0x00)
 seed[32..63] = SHA-256(sk ‖ m ‖ 0x01)
 ```
@@ -85,17 +86,18 @@ The first `SPX_N` bytes of that derived value are passed directly as
 `optrand` to `crypto_sign_signature_with_optrand()`. The reference
 implementation does not call `randombytes()`.
 
-This is a **libbitcoinpqc policy** for reproducible signatures. It is not a
+This is a **libsolanapqc policy** for reproducible signatures. It is not a
 FIPS 205 pure/hedged mode selector — it layers deterministic signing on the
 vendored reference implementation.
 
-The reference hashes `0x00 || 0x00 || message` on sign and verify. The SHA-256 domain bytes inside `slh_dsa_derandomize()` stay on the raw message.
+The reference hashes `0x00 || 0x00 || message` on sign and verify. The SHA-256
+domain bytes inside `slh_dsa_derandomize()` stay on the raw message.
 
 Identical `(sk, m)` pairs therefore produce identical signatures.
 
 ## RNG Isolation Audit
 
-The CMake library targets define `LIBBITCOINPQC_EXPLICIT_ENTROPY`. In this
+The CMake library targets define `LIBSOLANAPQC_EXPLICIT_ENTROPY`. In this
 mode:
 
 - ML-DSA key generation uses an explicit 32-byte seed entry point.
@@ -105,11 +107,11 @@ mode:
 - secp256k1 key generation and signing use their explicit key and no-auxiliary-data inputs.
 - The unseeded vendored key generation and signing entry points are excluded
   from the library build.
-- No `randombytes()` implementation is linked into `libbitcoinpqc`.
+- No `randombytes()` implementation is linked into `libsolanapqc`.
 
 The vendored source trees still contain their original `randombytes.c` and
 NIST KAT RNG files. Those files support the upstream standalone Makefiles and
-test-vector tools. They are not part of the `libbitcoinpqc` CMake targets and
+test-vector tools. They are not part of the `libsolanapqc` CMake targets and
 are not reachable through the installed public API.
 
 The `rng_isolation` regression test links a trap implementation of
@@ -189,15 +191,15 @@ sudo dnf install gcc gcc-c++ cmake make
 ### Step 1: Build the Library
 
 ```bash
-git clone https://github.com/cryptoquick/libbitcoinpqc.git
-cd libbitcoinpqc
+git clone https://github.com/wagmi97/libsolanapqc.git
+cd libsolanapqc
 
 mkdir build && cd build
 cmake ..
 make
 ```
 
-This produces `build/lib/libbitcoinpqc.a`.
+This produces `build/lib/libsolanapqc.a`.
 
 ### Step 2: Compile the Demo
 
@@ -205,7 +207,7 @@ This produces `build/lib/libbitcoinpqc.a`.
 cd ..
 gcc -o /tmp/entropy_demo examples/entropy_demo.c \
     -Iinclude \
-    -Lbuild/lib -lbitcoinpqc \
+    -Lbuild/lib -lsolanapqc \
     -lm
 ```
 
@@ -253,7 +255,7 @@ sudo dd if=/dev/hwrng bs=128 count=1 2>/dev/null | /tmp/entropy_demo
 
 Expected output (hex values will differ each run):
 
-```
+```text
 Entropy (first 16 bytes): 7a3f1c...
 
 ML-DSA-44 key pair generated successfully.
@@ -288,5 +290,5 @@ dd if=/dev/urandom of=/tmp/saved_entropy.bin bs=128 count=1 2>/dev/null
 ### Cleanup
 
 ```bash
-rm -f /tmp/entropy_demo saved_entropy.bin
+rm -f /tmp/entropy_demo /tmp/saved_entropy.bin
 ```
