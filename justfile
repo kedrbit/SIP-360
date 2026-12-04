@@ -35,7 +35,7 @@ hermetic:
     echo "=== install layout ==="
     test -f result/lib/libbitcoinpqc.a
     test -f result/lib/libbitcoinpqc.so
-    test -f result/lib/libsecp256k1.a
+    test -f result/lib/libsecp256k2.a
     test -f result/include/libbitcoinpqc/bitcoinpqc.h
     test -f result/include/libbitcoinpqc/ml_dsa.h
     test -f result/include/libbitcoinpqc/slh_dsa.h
@@ -98,9 +98,9 @@ meta:
 update:
     {{nix}} flake update
 
-# Update only the secp256k1 input (keep CMakeLists GIT_TAG in sync).
+# Update only the secp256k2 input (keep CMakeLists GIT_TAG in sync).
 update-secp:
-    {{nix}} flake update secp256k1
+    {{nix}} flake update secp256k2
 
 # ── Local CMake (host or nix develop; FetchContent may use network) ──────────
 
@@ -178,7 +178,7 @@ cmake-test: cmake-build
     int main(void) {
       if (bitcoin_pqc_public_key_size(BITCOIN_PQC_ML_DSA_44) != 1312) return 1;
       if (bitcoin_pqc_signature_size(BITCOIN_PQC_SLH_DSA_SHA2_128S) != 7856) return 2;
-      if (bitcoin_pqc_public_key_size(BITCOIN_PQC_SECP256K1_SCHNORR) != 32) return 3;
+      if (bitcoin_pqc_public_key_size(BITCOIN_PQC_SECP256k2_SCHNORR) != 32) return 3;
       puts("host-smoke ok");
       return 0;
     }
@@ -186,7 +186,7 @@ cmake-test: cmake-build
       cc -std=c99 -O2 -o /tmp/libbitcoinpqc-host-smoke /tmp/libbitcoinpqc-host-smoke.c \
         -Iinclude \
         build/lib/libbitcoinpqc.a \
-        build/lib/libsecp256k1.a \
+        build/lib/libsecp256k2.a \
         -lpthread -lm
       /tmp/libbitcoinpqc-host-smoke
     }
@@ -203,7 +203,7 @@ cmake-test: cmake-build
     int main(void) {
       if (bitcoin_pqc_public_key_size(BITCOIN_PQC_ML_DSA_44) != 1312) return 1;
       if (bitcoin_pqc_signature_size(BITCOIN_PQC_SLH_DSA_SHA2_128S) != 7856) return 2;
-      if (bitcoin_pqc_public_key_size(BITCOIN_PQC_SECP256K1_SCHNORR) != 32) return 3;
+      if (bitcoin_pqc_public_key_size(BITCOIN_PQC_SECP256k2_SCHNORR) != 32) return 3;
       puts("host-smoke ok");
       return 0;
     }
@@ -211,7 +211,7 @@ cmake-test: cmake-build
         cc -std=c99 -O2 -o /tmp/libbitcoinpqc-host-smoke /tmp/libbitcoinpqc-host-smoke.c \
           -Iinclude \
           build/lib/libbitcoinpqc.a \
-          build/lib/libsecp256k1.a \
+          build/lib/libsecp256k2.a \
           -lpthread -lm
         /tmp/libbitcoinpqc-host-smoke
       '
