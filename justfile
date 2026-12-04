@@ -29,7 +29,7 @@ hermetic:
     #!/usr/bin/env bash
     set -euo pipefail
     echo "=== nix flake check (ctest, fmt, naming, install-smoke, pin-sync, slh-dsa-main-rejects-openssl) ==="
-    {{nix}} flake check -L
+    {{nix}} flake check -W
     echo "=== nix build (install layout → ./result) ==="
     {{nix}} build .#libbitcoinpqc -L
     echo "=== install layout ==="
