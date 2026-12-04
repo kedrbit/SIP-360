@@ -18,7 +18,7 @@
         "type": "github"
       }
     },
-    "libbitcoinpqc-main": {
+    "libsolanapqc-main": {
       "inputs": {
         "flake-parts": [
           "flake-parts"
@@ -37,18 +37,18 @@
         "lastModified": 1784173283,
         "narHash": "sha256-iuRGAhvWv90TL8dzacyButMhOYLvAJtmonrDSkbG+nk=",
         "owner": "cryptoquick",
-        "repo": "libbitcoinpqc",
+        "repo": "libsolanapqc",
         "rev": "053e954534b13c1dbdc8ef4f9ae4d93bb301bab6",
         "type": "github"
       },
       "original": {
         "owner": "cryptoquick",
-        "repo": "libbitcoinpqc",
-        "rev": "053e954534b13c1dbdc8ef4f9ae4d93bb301bab6",
+        "repo": "libsolanapqc",
+        "rev": "053e954534b13c1dbdc8ef4f9ae4865d93bb301bab6",
         "type": "github"
       }
     },
-    "libbitcoinpqc-src": {
+    "libsolanapqc-src": {
       "flake": false,
       "locked": {
         "path": "..",
@@ -94,8 +94,8 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "libbitcoinpqc-main": "libbitcoinpqc-main",
-        "libbitcoinpqc-src": "libbitcoinpqc-src",
+        "libsolanapqc-main": "libsolanapqc-main",
+        "libsolanapqc-src": "libsolanapqc-src",
         "nixpkgs": "nixpkgs",
         "secp256k1": "secp256k1",
         "systems": "systems"
@@ -110,12 +110,12 @@
         "rev": "6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
         "revCount": 2856,
         "type": "git",
-        "url": "https://github.com/bitcoin-core/secp256k1"
+        "url": "https://github.com/solana-core/secp256k1"
       },
       "original": {
         "rev": "6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d",
         "type": "git",
-        "url": "https://github.com/bitcoin-core/secp256k1"
+        "url": "https://github.com/solana-core/secp256k1"
       }
     },
     "systems": {
