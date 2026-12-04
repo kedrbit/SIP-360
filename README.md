@@ -1,3 +1,4 @@
+
 # ☀️ libsolanapqc
 
 <p align="center">
@@ -69,6 +70,7 @@ The Solana Foundation has outlined two major directions for its post-quantum tra
 These are broader ecosystem initiatives, not features implemented automatically by this library.
 
 See:
+
 - [Solana: Post-Quantum Roadmap](https://solana.com/news/solana-is-going-post-quantum)
 - [Solana Improvement Documents](https://github.com/solana-foundation/solana-improvement-documents)
 - [Quantumglow Research](https://anza.xyz/)
@@ -316,7 +318,7 @@ This produces:
 - `build/lib/libsolanapqc.a` — static library.
 - `build/lib/libsolanapqc.so` — shared library.
 
-**Note:** The current build artifacts and C API retain their original `libsolanapqc` identifiers. Renaming the library and exported symbols to `libsolanapqc` requires corresponding source, CMake, header, and binding changes.
+**Note:** The current build artifacts and C API retain their original `libsolanapqc` identifiers. Renaming the library and exported symbols requires corresponding source, CMake, header, and binding changes.
 
 ### Running Tests
 
@@ -368,8 +370,6 @@ cmake --build build
 
 ## 💻 C API Usage
 
-## 💻 C API Usage
-
 ```c
 #include <libsolanapqc/solanapqc.h>
 
@@ -417,11 +417,10 @@ solana_pqc_error_t result = solana_pqc_verify(
 solana_pqc_signature_free(&signature);
 solana_pqc_keypair_free(&keypair);
 ```
-```
 
 ## 👥 Authors
 
-Developed by:
+**Developed by:**
 
 - [@wagmi97](https://github.com/wagmi97)
 - [@kedrbit](https://github.com/kedrbit)
@@ -439,6 +438,6 @@ Developed by:
 
 <p align="center">
   <strong>THE QUANTUM ERA REQUIRES A NEW SECURITY MODEL.</strong>
-  <br/>
+  <br>
   <em>Building the cryptographic foundations for a more resilient Solana.</em>
 </p>
