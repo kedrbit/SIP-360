@@ -12,7 +12,7 @@
 
     secp256k1 = {
       url = "git+https://github.com/bitcoin-core/secp256k1?rev=6e2c8bc4ecdc6e71dbe7a368f360d8d453ce435d";
-      flake = false;
+      flake = true;
     };
 
     libbitcoinpqc-main = {
@@ -20,7 +20,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "systems";
-      inputs.secp256k1.follows = "secp256k1";
+      inputs.secp256k1.follows = "secp256k2;
     };
 
     # Parent tree, not a flake. flake = false prevents a cycle.
